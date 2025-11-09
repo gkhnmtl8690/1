@@ -1,0 +1,134 @@
+diff --git a/backend/server.py b/backend/server.py
+index e0cac9a..29fabba 100644
+--- a/backend/server.py
++++ b/backend/server.py
+@@ -411,12 +411,17 @@ async def generate_report(data: ReportRequest):
+         file_stream.seek(0)
+         
+         # Return as downloadable file
+-        filename = f"{school_info['name']}_{class_info['name']}_{data.semester}_Rapor.docx"
++        # Use ASCII-safe filename to avoid encoding issues
++        import urllib.parse
++        safe_school_name = urllib.parse.quote(school_info['name'].encode('utf-8'))
++        safe_class_name = urllib.parse.quote(class_info['name'].encode('utf-8'))
++        safe_semester = urllib.parse.quote(data.semester.encode('utf-8'))
++        filename = f"Rapor_{safe_school_name}_{safe_class_name}_{safe_semester}.docx"
+         
+         return StreamingResponse(
+             file_stream,
+             media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+-            headers={"Content-Disposition": f"attachment; filename={filename}"}
++            headers={"Content-Disposition": f"attachment; filename*=UTF-8''{filename}"}
+         )
+     
+     except Exception as e:
+diff --git a/test_result.md b/test_result.md
+index 187cba4..fc3a101 100644
+--- a/test_result.md
++++ b/test_result.md
+@@ -100,4 +100,102 @@
+ 
+ #====================================================================================================
+ # Testing Data - Main Agent and testing sub agent both should log testing data below this section
+-#====================================================================================================
+\ No newline at end of file
++#====================================================================================================
++
++user_problem_statement: "Öğrenci Takip Uygulaması Backend Test - Test all backend APIs for student tracking application including school management, class management, student management, weekly records, scoring system, and report generation"
++
++backend:
++  - task: "School Management APIs"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: true
++          agent: "testing"
++          comment: "✓ All school APIs working correctly - POST /api/schools (create), GET /api/schools (list), DELETE /api/schools/{id} (delete with cascade). Successfully tested with Turkish school names."
++  
++  - task: "Class Management APIs"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: true
++          agent: "testing"
++          comment: "✓ All class APIs working correctly - POST /api/classes (create), GET /api/classes?schoolId={id} (list by school), DELETE /api/classes/{id} (delete with cascade). Proper relationship with schools maintained."
++  
++  - task: "Student Management APIs"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: true
++          agent: "testing"
++          comment: "✓ All student APIs working correctly - POST /api/students (single create), POST /api/students/bulk (bulk create), GET /api/students?classId={id} (list by class), DELETE /api/students/{id} (delete). Tested with Turkish names and proper school numbers."
++  
++  - task: "Weekly Records Management"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: true
++          agent: "testing"
++          comment: "✓ Weekly records APIs working correctly - POST /api/weekly-records (save weekly marks), GET /api/weekly-records?classId={id} (retrieve records). Successfully handles +, -, G marks with proper date tracking."
++  
++  - task: "Scoring System"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: true
++          agent: "testing"
++          comment: "✓ Scoring system working correctly - GET /api/students/scores/{classId} returns accurate scores. Verified scoring logic: 100 base points, -5 for each minus mark. Plus and absent marks don't affect score calculation."
++  
++  - task: "Report Generation"
++    implemented: true
++    working: true
++    file: "/app/backend/server.py"
++    stuck_count: 0
++    priority: "high"
++    needs_retesting: false
++    status_history:
++        - working: false
++          agent: "testing"
++          comment: "Initial test failed with Turkish character encoding error: 'latin-1' codec can't encode character '\\u0130'"
++        - working: true
++          agent: "testing"
++          comment: "✓ FIXED: Report generation now working correctly - POST /api/reports/generate creates Word documents with Turkish characters. Fixed encoding issue by using UTF-8 filename encoding. Successfully generates 37KB+ Word documents with proper Turkish text support."
++
++frontend:
++  # No frontend testing performed as per instructions
++
++metadata:
++  created_by: "testing_agent"
++  version: "1.0"
++  test_sequence: 1
++  run_ui: false
++
++test_plan:
++  current_focus:
++    - "All backend APIs tested and working"
++  stuck_tasks: []
++  test_all: true
++  test_priority: "high_first"
++
++agent_communication:
++    - agent: "testing"
++      message: "Comprehensive backend testing completed. All 7 API test suites passed (7/7). Fixed critical Turkish character encoding issue in report generation. All CRUD operations working correctly with proper data relationships and cascade deletes. Scoring system logic verified. Report generation produces valid Word documents with Turkish text support."
+\ No newline at end of file

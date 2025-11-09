@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Takip Uygulaması - Dark Mode Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2196F3;
+        }
+        .screens {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .screen {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+        .screen h2 {
+            color: #2196F3;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .card-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+        .icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .school-icon { background: #2196F3; }
+        .class-icon { background: #4CAF50; }
+        .student-icon { background: #FF9800; }
+        .card-text {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .delete-btn {
+            color: #f44336;
+            cursor: pointer;
+            font-size: 24px;
+        }
+        .mark-buttons {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0;
+        }
+        .mark-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            cursor: pointer;
+            background: transparent;
+            color: #ffffff;
+        }
+        .plus-btn { border-color: #4CAF50; }
+        .plus-btn.active { background: #4CAF50; border-color: #4CAF50; }
+        .minus-btn { border-color: #f44336; }
+        .minus-btn.active { background: #f44336; border-color: #f44336; }
+        .absent-btn { border-color: #2196F3; }
+        .absent-btn.active { background: #2196F3; border-color: #2196F3; }
+        .fab {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #2196F3;
+            color: white;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+        }
+        .feature-list {
+            background: #2a2a2a;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        .check {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .color-demo {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        .color-box {
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .green-box { background: #4CAF50; color: white; }
+        .red-box { background: #f44336; color: white; }
+        .blue-box { background: #2196F3; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Öğrenci Takip Uygulaması - Dark Mode</h1>
+        
+        <div class="screens">
+            <div class="screen">
+                <h2>📚 Okullar Ekranı</h2>
+                <div class="card">
+                    <div class="card-info">
+                        <div class="icon school-icon">🏫</div>
+                        <span class="card-text">Atatürk İlkokulu</span>
+                    </div>
+                    <span class="delete-btn">🗑️</span>
+                </div>
+                <div class="card">
+                    <div class="card-info">
+                        <div class="icon school-icon">🏫</div>
+                        <span class="card-text">Cumhuriyet Ortaokulu</span>
+                    </div>
+                    <span class="delete-btn">🗑️</span>
+                </div>
+            </div>
+
+            <div class="screen">
+                <h2>👥 Sınıflar Ekranı</h2>
+                <div class="card">
+                    <div class="card-info">
+                        <div class="icon class-icon">👥</div>
+                        <span class="card-text">5-A</span>
+                    </div>
+                    <span class="delete-btn">🗑️</span>
+                </div>
+                <div class="card">
+                    <div class="card-info">
+                        <div class="icon class-icon">👥</div>
+                        <span class="card-text">5-B</span>
+                    </div>
+                    <span class="delete-btn">🗑️</span>
+                </div>
+            </div>
+
+            <div class="screen">
+                <h2>✅ Öğrenci Takip (İşaretleme Butonları)</h2>
+                <div class="card">
+                    <div class="card-info">
+                        <span class="card-text">101 - Ahmet Yılmaz</span>
+                    </div>
+                </div>
+                <div class="mark-buttons">
+                    <button class="mark-btn plus-btn active">+</button>
+                    <button class="mark-btn minus-btn">-</button>
+                    <button class="mark-btn absent-btn">G</button>
+                </div>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>+ Butonu: YEŞİL (#4CAF50)</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>- Butonu: KIRMIZI (#f44336)</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <span>G Butonu: MAVİ (#2196F3)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; text-align: center;">
+            <h2 style="color: #2196F3; margin-bottom: 20px;">🎨 Renk Paleti</h2>
+            <div class="color-demo">
+                <div class="color-box green-box">+ YEŞİL<br/>#4CAF50</div>
+                <div class="color-box red-box">- KIRMIZI<br/>#f44336</div>
+                <div class="color-box blue-box">G MAVİ<br/>#2196F3</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; background: #1a1a1a; padding: 20px; border-radius: 12px;">
+            <h2 style="color: #2196F3; margin-bottom: 15px;">✨ Yapılan Değişiklikler</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span class="check">✓</span>
+                    <span>Tüm ekranların arka planı SİYAH (#000000)</span>
+                </div>
+                <div class="feature-item">
+                    <span class="check">✓</span>
+                    <span>Kartlar koyu gri (#1a1a1a)</span>
+                </div>
+                <div class="feature-item">
+                    <span class="check">✓</span>
+                    <span>Yazılar beyaz renkte (#ffffff)</span>
+                </div>
+                <div class="feature-item">
+                    <span class="check">✓</span>
+                    <span>+ butonu YEŞİL (#4CAF50)</span>
+                </div>
+                <div class="feature-item">
+                    <span class="check">✓</span>
+                    <span>- butonu KIRMIZI (#f44336)</span>
+                </div>
+                <div class="feature-item">
+                    <span class="check">✓</span>
+                    <span>G butonu MAVİ (#2196F3)</span>
+                </div>
+                <div class="feature-item">
+                    <span class="check">✓</span>
+                    <span>Tüm silme butonları aktif ve optimize edildi</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

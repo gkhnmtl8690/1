@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Takip Uygulaması - Dark Mode</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            font-size: 42px;
+            color: #2196F3;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #999;
+        }
+        .mobile-frame {
+            max-width: 375px;
+            margin: 0 auto;
+            background: #000000;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(33, 150, 243, 0.3);
+            border: 8px solid #1a1a1a;
+        }
+        .status-bar {
+            background: #000000;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #ffffff;
+        }
+        .header {
+            background: #2196F3;
+            padding: 15px 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            text-align: center;
+        }
+        .content {
+            background: #000000;
+            min-height: 600px;
+            padding: 16px;
+        }
+        .card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        .card-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .icon {
+            font-size: 32px;
+        }
+        .card-text {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .delete-btn {
+            color: #f44336;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            transition: all 0.2s;
+        }
+        .delete-btn:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 8px #f44336);
+        }
+        .fab {
+            position: fixed;
+            bottom: 40px;
+            right: calc(50% - 187px + 24px);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #2196F3;
+            color: white;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(33, 150, 243, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        .fab:hover {
+            transform: scale(1.15) rotate(90deg);
+            box-shadow: 0 6px 30px rgba(33, 150, 243, 0.8);
+        }
+        .student-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .student-details {
+            flex: 1;
+        }
+        .student-number {
+            color: #999;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .student-name {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .mark-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        .mark-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid;
+            background: transparent;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mark-btn.plus {
+            border-color: #4CAF50;
+        }
+        .mark-btn.plus:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #4CAF50;
+        }
+        .mark-btn.plus.active {
+            background: #4CAF50;
+            border-color: #4CAF50;
+            box-shadow: 0 0 20px #4CAF50;
+        }
+        .mark-btn.minus {
+            border-color: #f44336;
+        }
+        .mark-btn.minus:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #f44336;
+        }
+        .mark-btn.minus.active {
+            background: #f44336;
+            border-color: #f44336;
+            box-shadow: 0 0 20px #f44336;
+        }
+        .mark-btn.absent {
+            border-color: #2196F3;
+        }
+        .mark-btn.absent:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #2196F3;
+        }
+        .mark-btn.absent.active {
+            background: #2196F3;
+            border-color: #2196F3;
+            box-shadow: 0 0 20px #2196F3;
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .tab {
+            padding: 10px 20px;
+            background: #1a1a1a;
+            border: 2px solid transparent;
+            color: #999;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .tab:hover {
+            border-color: #2196F3;
+            color: #2196F3;
+        }
+        .tab.active {
+            background: #2196F3;
+            color: white;
+            border-color: #2196F3;
+        }
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+        }
+        .date-selector {
+            background: #1E3A5F;
+            padding: 10px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            color: #2196F3;
+            font-weight: 600;
+        }
+        .save-button {
+            background: #4CAF50;
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .save-button:hover {
+            background: #45a049;
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.5);
+        }
+        .features {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .feature-card {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            border-color: #2196F3;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(33, 150, 243, 0.3);
+        }
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        .feature-title {
+            color: #2196F3;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .feature-desc {
+            color: #999;
+            font-size: 14px;
+        }
+        .color-palette {
+            margin-top: 40px;
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 16px;
+        }
+        .color-palette h2 {
+            text-align: center;
+            color: #2196F3;
+            margin-bottom: 20px;
+        }
+        .colors {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .color-box {
+            padding: 20px 30px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-align: center;
+            min-width: 150px;
+            transition: all 0.3s;
+        }
+        .color-box:hover {
+            transform: scale(1.1);
+        }
+        .green-box { background: #4CAF50; color: white; }
+        .red-box { background: #f44336; color: white; }
+        .blue-box { background: #2196F3; color: white; }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            .mobile-frame {
+                border: 4px solid #1a1a1a;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🎨 Öğrenci Takip Uygulaması</h1>
+            <p>Dark Mode ile Modern & Şık Tasarım</p>
+        </div>
+
+        <div class="mobile-frame">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 📡 🔋</span>
+            </div>
+            <div class="header" id="headerTitle">Okullar</div>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="switchScreen('schools')">Okullar</button>
+                <button class="tab" onclick="switchScreen('classes')">Sınıflar</button>
+                <button class="tab" onclick="switchScreen('students')">Öğrenciler</button>
+            </div>
+
+            <!-- Schools Screen -->
+            <div class="content screen active" id="schools">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="icon">🏫</span>
+                        <span class="card-text">Atatürk İlkokulu</span>
+                        <span style="color: #666;">›</span>
+                    </div>
+                    <span class="delete-btn" onclick="confirmDelete('Atatürk İlkokulu')">🗑️</span>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <span class="icon">🏫</span>
+                        <span class="card-text">Cumhuriyet Ortaokulu</span>
+                        <span style="color: #666;">›</span>
+                    </div>
+                    <span class="delete-btn" onclick="confirmDelete('Cumhuriyet Ortaokulu')">🗑️</span>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <span class="icon">🏫</span>
+                        <span class="card-text">Gazi Lisesi</span>
+                        <span style="color: #666;">›</span>
+                    </div>
+                    <span class="delete-btn" onclick="confirmDelete('Gazi Lisesi')">🗑️</span>
+                </div>
+            </div>
+
+            <!-- Classes Screen -->
+            <div class="content screen" id="classes">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="icon">👥</span>
+                        <span class="card-text">5-A</span>
+                        <span style="color: #666;">›</span>
+                    </div>
+                    <span class="delete-btn" onclick="confirmDelete('5-A')">🗑️</span>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <span class="icon">👥</span>
+                        <span class="card-text">5-B</span>
+                        <span style="color: #666;">›</span>
+                    </div>
+                    <span class="delete-btn" onclick="confirmDelete('5-B')">🗑️</span>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <span class="icon">👥</span>
+                        <span class="card-text">6-A</span>
+                        <span style="color: #666;">›</span>
+                    </div>
+                    <span class="delete-btn" onclick="confirmDelete('6-A')">🗑️</span>
+                </div>
+            </div>
+
+            <!-- Students Screen -->
+            <div class="content screen" id="students">
+                <div class="date-selector">
+                    📅 9 Kasım 2024
+                </div>
+
+                <div class="student-card">
+                    <div class="student-info">
+                        <div class="student-details">
+                            <div class="student-number">101</div>
+                            <div class="student-name">Ahmet Yılmaz</div>
+                        </div>
+                        <span class="delete-btn" onclick="confirmDelete('Ahmet Yılmaz')">🗑️</span>
+                    </div>
+                    <div class="mark-buttons">
+                        <button class="mark-btn plus active" onclick="toggleMark(this, 'plus', 1)">+</button>
+                        <button class="mark-btn minus" onclick="toggleMark(this, 'minus', 1)">-</button>
+                        <button class="mark-btn absent" onclick="toggleMark(this, 'absent', 1)">G</button>
+                    </div>
+                </div>
+
+                <div class="student-card">
+                    <div class="student-info">
+                        <div class="student-details">
+                            <div class="student-number">102</div>
+                            <div class="student-name">Ayşe Demir</div>
+                        </div>
+                        <span class="delete-btn" onclick="confirmDelete('Ayşe Demir')">🗑️</span>
+                    </div>
+                    <div class="mark-buttons">
+                        <button class="mark-btn plus" onclick="toggleMark(this, 'plus', 2)">+</button>
+                        <button class="mark-btn minus active" onclick="toggleMark(this, 'minus', 2)">-</button>
+                        <button class="mark-btn absent" onclick="toggleMark(this, 'absent', 2)">G</button>
+                    </div>
+                </div>
+
+                <div class="student-card">
+                    <div class="student-info">
+                        <div class="student-details">
+                            <div class="student-number">103</div>
+                            <div class="student-name">Mehmet Kaya</div>
+                        </div>
+                        <span class="delete-btn" onclick="confirmDelete('Mehmet Kaya')">🗑️</span>
+                    </div>
+                    <div class="mark-buttons">
+                        <button class="mark-btn plus" onclick="toggleMark(this, 'plus', 3)">+</button>
+                        <button class="mark-btn minus" onclick="toggleMark(this, 'minus', 3)">-</button>
+                        <button class="mark-btn absent active" onclick="toggleMark(this, 'absent', 3)">G</button>
+                    </div>
+                </div>
+
+                <button class="save-button" onclick="saveRecords()">
+                    💾 Haftalık Kaydı Kaydet
+                </button>
+            </div>
+
+            <button class="fab" onclick="addNew()">+</button>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🖤</div>
+                <div class="feature-title">Siyah Arka Plan</div>
+                <div class="feature-desc">Modern dark mode tasarım, göz yorgunluğunu azaltır</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Renkli Butonlar</div>
+                <div class="feature-desc">+ Yeşil, - Kırmızı, G Mavi ile kolay işaretleme</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗑️</div>
+                <div class="feature-card">
+                <div class="feature-icon">🗑️</div>
+                <div class="feature-title">Aktif Silme Butonları</div>
+                <div class="feature-desc">Tüm ekranlarda optimize edilmiş silme fonksiyonu</div>
+            </div>
+        </div>
+
+        <div class="color-palette">
+            <h2>🎨 Renk Paleti</h2>
+            <div class="colors">
+                <div class="color-box green-box">
+                    <div>+ YEŞİL</div>
+                    <div style="font-size: 12px; margin-top: 5px;">#4CAF50</div>
+                </div>
+                <div class="color-box red-box">
+                    <div>- KIRMIZI</div>
+                    <div style="font-size: 12px; margin-top: 5px;">#f44336</div>
+                </div>
+                <div class="color-box blue-box">
+                    <div>G MAVİ</div>
+                    <div style="font-size: 12px; margin-top: 5px;">#2196F3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchScreen(screenName) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            document.getElementById(screenName).classList.add('active');
+            
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const titles = {
+                'schools': 'Okullar',
+                'classes': 'Sınıflar',
+                'students': 'Öğrenci Takip'
+            };
+            document.getElementById('headerTitle').textContent = titles[screenName];
+        }
+
+        function toggleMark(button, type, studentId) {
+            const parent = button.parentElement;
+            const buttons = parent.querySelectorAll('.mark-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        }
+
+        function confirmDelete(name) {
+            if (confirm(`${name} silmek istediğinize emin misiniz?`)) {
+                event.target.closest('.card, .student-card').style.animation = 'fadeOut 0.3s';
+                setTimeout(() => {
+                    event.target.closest('.card, .student-card').remove();
+                }, 300);
+            }
+        }
+
+        function addNew() {
+            const currentScreen = document.querySelector('.screen.active').id;
+            const items = {
+                'schools': 'Yeni Okul',
+                'classes': 'Yeni Sınıf',
+                'students': 'Yeni Öğrenci'
+            };
+            alert('✅ Ekle: ' + items[currentScreen]);
+        }
+
+        function saveRecords() {
+            const button = event.target;
+            button.textContent = '✅ Kaydedildi!';
+            button.style.background = '#4CAF50';
+            setTimeout(() => {
+                button.innerHTML = '💾 Haftalık Kaydı Kaydet';
+                button.style.background = '#4CAF50';
+            }, 2000);
+        }
+    </script>
+    
+    <style>
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(-100%); }
+        }
+    </style>
+</body>
+</html>
